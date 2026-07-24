@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>莫名其妙的页面</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00, #ff00ff);
+            background-size: 400% 400%;
+            animation: gradientShift 3s ease infinite;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            overflow-x: hidden;
+            cursor: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><text y="28" font-size="28">🦄</text></svg>'), auto;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .title {
+            font-size: 3rem;
+            color: white;
+            text-shadow: 3px 3px 0px #ff0000, -3px -3px 0px #00ff00, 3px -3px 0px #0000ff;
+            animation: wobble 2s ease-in-out infinite;
+            margin-bottom: 30px;
+        }
+
+        @keyframes wobble {
+            0%, 100% { transform: rotate(-5deg) scale(1); }
+            50% { transform: rotate(5deg) scale(1.1); }
+        }
+
+        .floating-emoji {
+            position: fixed;
+            font-size: 2rem;
+            animation: float 5s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(180deg); }
+        }
+
+        .mystery-box {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            border: 5px dashed #fff;
+            margin: 20px;
+            max-width: 500px;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(255,255,255,0.5); }
+            50% { transform: scale(1.05); box-shadow: 0 0 40px rgba(255,255,255,0.8); }
+        }
+
+        .weird-button {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .weird-button:hover {
+            transform: rotate(360deg) scale(1.5);
+            background: linear-gradient(45deg, #4ecdc4, #ff6b6b);
+        }
+
+        .counter {
+            font-size: 2rem;
+            color: white;
+            margin: 20px;
+            font-weight: bold;
+        }
+
+        .marquee {
+            background: rgba(0, 0, 0, 0.5);
+            color: #00ff00;
+            padding: 10px;
+            font-family: 'Courier New', monospace;
+            white-space: nowrap;
+            overflow: hidden;
+            width: 100%;
+            margin: 20px 0;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: scroll 10s linear infinite;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .spinning-thing {
+            width: 100px;
+            height: 100px;
+            background: conic-gradient(from 0deg, #ff0000, #ff8800, #ffff00, #00ff00, #0088ff, #8800ff, #ff0000);
+            border-radius: 50%;
+            animation: spin 2s linear infinite;
+            margin: 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .glitch {
+            animation: glitch 0.3s infinite;
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title glitch">欢迎来到莫名其妙的世界</h1>
+        
+        <div class="marquee">
+            <div class="marquee-content">
+                🚨 警告：这个页面没有任何意义 🚨 但是你还是点进来了 🚨 为什么呢 🚨 思考一下 🚨 人生也是如此 🚨
+            </div>
+        </div>
+
+        <div class="mystery-box">
+            <h2 style="color: white; margin-bottom: 20px;">神秘计数器</h2>
+            <div class="counter">点击次数: <span id="count">0</span></div>
+            <button class="weird-button" onclick="incrementCounter()">不要点我</button>
+            <button class="weird-button" onclick="resetCounter()">重置虚空</button>
+        </div>
+
+        <div class="mystery-box">
+            <h2 style="color: white; margin-bottom: 20px;">无意义的选择</h2>
+            <button class="weird-button" onclick="showMessage('你选择了左边，但右边更好')">左边</button>
+            <button class="weird-button" onclick="showMessage('你选择了右边，但左边更好')">右边</button>
+            <button class="weird-button" onclick="showMessage('为什么不做第三个选择？')">上面</button>
+        </div>
+
+        <div class="spinning-thing"></div>
+
+        <div class="mystery-box">
+            <h2 style="color: white; margin-bottom: 20px;">随机事实生成器</h2>
+            <button class="weird-button" onclick="generateFact()">告诉我一个没用的事实</button>
+            <p id="fact" style="color: white; margin-top: 20px; font-size: 1.2rem;"></p>
+        </div>
+    </div>
+
+    <script>
+        let count = 0;
+
+        function incrementCounter() {
+            count++;
+            document.getElementById('count').textContent = count;
+            
+            if (count === 10) {
+                alert('你真的点了10次？');
+            } else if (count === 50) {
+                alert('50次了，你还好吗？');
+            } else if (count === 100) {
+                alert('100次...你需要休息一下');
+            }
+        }
+
+        function resetCounter() {
+            count = 0;
+            document.getElementById('count').textContent = count;
+            document.body.style.animation = 'none';
+            setTimeout(() => {
+                document.body.style.animation = 'gradientShift 3s ease infinite';
+            }, 10);
+        }
+
+        function showMessage(msg) {
+            alert(msg);
+        }
+
+        function generateFact() {
+            const facts = [
+                '蜗牛可以睡三年',
+                '章鱼有三颗心脏',
+                '蜂蜜永远不会变质',
+                '香蕉是浆果，但草莓不是',
+                '一头牛每天可以产出100升唾液',
+                '袋鼠不能向后跳',
+                '蝴蝶用脚尝味道',
+                '猪无法仰望天空',
+                '猫的耳朵有32块肌肉',
+                '一只蜗牛的牙齿比鲨鱼还多'
+            ];
+            const randomFact = facts[Math.floor(Math.random() * facts.length)];
+            document.getElementById('fact').textContent = randomFact;
+        }
+
+        // 创建随机漂浮的表情符号
+        function createFloatingEmoji() {
+            const emojis = ['🦄', '🌈', '🍕', '🎉', '👽', '🤖', '👻', '🎈', '🍩', '🦑'];
+            const emoji = document.createElement('div');
+            emoji.className = 'floating-emoji';
+            emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            emoji.style.left = Math.random() * 100 + '%';
+            emoji.style.top = Math.random() * 100 + '%';
+            emoji.style.animationDelay = Math.random() * 5 + 's';
+            document.body.appendChild(emoji);
+
+            setTimeout(() => {
+                emoji.remove();
+            }, 5000);
+        }
+
+        setInterval(createFloatingEmoji, 1000);
+
+        // 鼠标移动时产生彩虹效果
+        document.addEventListener('mousemove', (e) => {
+            const trail = document.createElement('div');
+            trail.style.position = 'fixed';
+            trail.style.left = e.clientX + 'px';
+            trail.style.top = e.clientY + 'px';
+            trail.style.width = '10px';
+            trail.style.height = '10px';
+            trail.style.borderRadius = '50%';
+            trail.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+            trail.style.pointerEvents = 'none';
+            trail.style.animation = 'fadeOut 1s forwards';
+            document.body.appendChild(trail);
+
+            setTimeout(() => trail.remove(), 1000);
+        });
+
+        // 添加淡出动画
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeOut {
+                to {
+                    opacity: 0;
+                    transform: scale(2);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
